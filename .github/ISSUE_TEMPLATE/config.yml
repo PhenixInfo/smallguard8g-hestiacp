@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue or bypass
+    url: https://github.com/PhenixInfo/smallguard8g-hestiacp/security/advisories/new
+    about: Please report vulnerabilities and bypasses privately (see SECURITY.md).

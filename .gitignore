@@ -1,0 +1,12 @@
+__pycache__/
+*.py[co]
+*.zip
+*.bak
+*.orig
+*.swp
+.DS_Store
+.idea/
+.vscode/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
