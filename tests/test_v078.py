@@ -14,7 +14,7 @@ function sg8gEscape($v){return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTI
 $_SESSION=['token'=>'x']; $sgAdmin=true; $sgDark=false; $sgError=$sgSuccess=''; $sgVersion='0.4.46';
 """
 PAGE = PRE + """
-$i = file_get_contents('%(panel)s/index.php'); $a = strpos($i, '$sgOptions = ['); eval(substr($i, $a, strpos($i, "\$sgError = '';") - $a));
+$i = file_get_contents('%(panel)s/index.php'); $a = strpos($i, '$sgOptions = ['); eval(substr($i, $a, strpos($i, "\\$sgError = '';") - $a));
 $sgTab = $argv[1]; $sgScope = $argv[2]; $sgEngine = ['ready'=>true, 'signature_count'=>121, 'version'=>'1.5']; $sgCatalogue = [];
 $sgSelected = ['user'=>'u','domain'=>'a.test','active'=>true,'needs_reapply'=>false,'generator_version'=>'0.4.46','options'=>[],'skip'=>[],'skip_rules'=>[],'exceptions'=>[]];
 $sgAll = $argv[3] === 'vide' ? [] : [$sgSelected, ['domain'=>'b.test','active'=>false] + $sgSelected]; if (!$sgAll) { $sgSelected = []; }

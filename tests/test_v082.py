@@ -4,7 +4,6 @@ import importlib.util
 import io
 import re
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
@@ -209,11 +208,12 @@ class Depot(unittest.TestCase):
             for mark in ('\n## ', '\n|', '\n```'):
                 self.assertEqual(counts[0].count(mark), counts[1].count(mark), name + mark)
 
-    def test_scripts_executables_et_liens_de_la_documentation(self):
-        for name in ('install.sh', 'uninstall.sh', 'reapply-all.sh'):
-            self.assertTrue((ROOT / name).stat().st_mode & stat.S_IXUSR, name)
+    def test_scripts_et_liens_de_la_documentation(self):
         for doc in [*ROOT.glob('*.md'), *(ROOT / 'docs').rglob('*.md')]:
-            for link in re.findall(r'\]\(([^)#\s]+)(?:#[^)]*)?\)|<img src="([^"]+)"', doc.read_text(encoding='utf-8')):
+            text = doc.read_text(encoding='utf-8')
+            # Le droit d'exécution se perd dans un envoi depuis Windows ou le navigateur : toujours « bash script.sh ».
+            self.assertNotRegex(text, r'(?m)(?:^|[\s`])\./[a-z-]+\.sh', doc.name)
+            for link in re.findall(r'\]\(([^)#\s]+)(?:#[^)]*)?\)|<img src="([^"]+)"', text):
                 target = link[0] or link[1]
                 if not re.match(r'[a-z]+:', target) and not target.startswith('../../'):
                     self.assertTrue((doc.parent / target).exists(), doc.name + ' → ' + target)
